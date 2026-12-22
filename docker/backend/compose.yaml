@@ -1,0 +1,55 @@
+services:
+  backend:
+    restart: unless-stopped
+    build: &backend-build
+      context: ./backend
+      dockerfile: ../docker/backend/Dockerfile
+      target: runtime
+    env_file: &backend-env-file
+      - path: .env
+        required: false
+    environment: &backend-env
+      DATABASE_URL: postgres://${POSTGRES_USER:-sentimen}:${POSTGRES_PASSWORD:-sentimen}@postgres:5432/${POSTGRES_DB:-sentimen}?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      S3_ENDPOINT: http://seaweedfs:8333
+      # Default sama dengan seaweedfs, agar `docker compose up` jalan tanpa .env.
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-devaccess}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-devsecret123}
+      ML_API_URL: http://ml-api:8000
+      BACKEND_ADDR: ":8080"
+      # SMTP_HOST di .env (localhost:1025 untuk mode native) → Mailpit di jaringan compose; kosong = tetap nonaktif.
+      # SMTP sungguhan (produksi) lewat compose: isi SMTP_COMPOSE_HOST + SMTP_COMPOSE_PORT di .env.
+      SMTP_HOST: ${SMTP_COMPOSE_HOST:-${SMTP_HOST:+mailpit}}
+      SMTP_PORT: ${SMTP_COMPOSE_PORT:-${SMTP_HOST:+1025}}
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "/api", "healthcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+      ml-api:
+        condition: service_healthy
+
+  # Lint & test (make lint / make test). Source di-mount read-only.
+  backend-tools:
+    profiles: [tools]
+    build:
+      <<: *backend-build
+      target: dev
+    env_file: *backend-env-file
+    environment: *backend-env
+    working_dir: /src
+    volumes:
+      - ./backend:/src:ro
+      - gocache:/root/.cache/go-build
+
+volumes:
+  gocache:

@@ -1,0 +1,61 @@
+[project]
+name = "ml"
+version = "0.1.0"
+description = "Layanan ML sentimen properti: API (FastAPI) dan worker antrean job"
+authors = [
+    { name = "KrizaFauzi", email = "Kriz4nafis@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.44.20",
+    "fastapi>=0.165.2",
+    "httpx>=0.29.0",
+    "pandas>=3.1.2",
+    "pydantic-settings>=2.16.4",
+    "redis>=8.2.0",
+    "safetensors>=0.5.0",
+    "Sastrawi>=1.0.1",
+    "scikit-learn>=1.9.1",
+    "torch>=2.6.0",
+    "transformers>=4.46",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.24,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "fakeredis>=2.41.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# ML hanya berjalan di container Linux; torch versi CPU (tanpa CUDA, image jauh lebih kecil).
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: butuh Redis asli (REDIS_URL)"]
+# Starlette menyarankan httpx2; tetap pakai httpx yang sudah mapan sampai httpx2 diverifikasi.
+# Sastrawi (pustaka lama) memanggil re.sub dengan count posisional.
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+    "ignore:'count' is passed as positional argument:DeprecationWarning",
+]

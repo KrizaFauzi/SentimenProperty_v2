@@ -1,0 +1,51 @@
+# env
+.env
+.env.*
+
+# frontend
+node_modules/
+frontend/build/
+frontend/.svelte-kit/
+frontend/coverage/
+frontend/test-results/
+*.tsbuildinfo
+
+# backend
+backend/tmp/
+*.test
+*.out
+coverage.txt
+
+# ml
+ml/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# local tooling
+.superpowers/
+.claude/settings.local.json
+
+# docs
+docs/
+prompt/
+data/

@@ -1,0 +1,13 @@
+# Penangkap email untuk dev: backend mengirim lewat SMTP ke sini, email dibaca di http://localhost:8025.
+# Produksi memakai SMTP sungguhan (SMTP_* di .env); lihat prompt/Feature-BE/AUTH_DB.md.
+services:
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_HOST_PORT:-1025}:1025"
+      - "127.0.0.1:${MAILPIT_UI_HOST_PORT:-8025}:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20

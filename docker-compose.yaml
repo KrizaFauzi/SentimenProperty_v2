@@ -1,0 +1,19 @@
+# Satu pintu untuk seluruh stack. Konfigurasi tiap image ada di docker/<image>/.
+# project_directory: . → path relatif di file include di-resolve dari root repo.
+name: sentimen-property
+
+include:
+  - path: docker/postgres/compose.yaml
+    project_directory: .
+  - path: docker/redis/compose.yaml
+    project_directory: .
+  - path: docker/seaweedfs/compose.yaml
+    project_directory: .
+  - path: docker/mailpit/compose.yaml
+    project_directory: .
+  - path: docker/ml/compose.yaml
+    project_directory: .
+  - path: docker/backend/compose.yaml
+    project_directory: .
+  - path: docker/frontend/compose.yaml
+    project_directory: .

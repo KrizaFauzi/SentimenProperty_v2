@@ -1,0 +1,23 @@
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs
+    entrypoint: ["/bin/sh", "/entrypoint.sh"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-devaccess}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-devsecret123}
+    ports:
+      - "127.0.0.1:${S3_HOST_PORT:-8333}:8333"
+    volumes:
+      - ./docker/seaweedfs/entrypoint.sh:/entrypoint.sh:ro
+      - seaweeddata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  seaweeddata:

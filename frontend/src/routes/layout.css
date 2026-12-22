@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+/* Tema gelap aktif lewat <html data-theme="dark"> (lihat src/lib/theme.ts). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Token desain — satu-satunya sumber warna. Sumber: SYSTEM DESIGN.md (nilai landing).
+ * Komponen hanya memakai kelas token (bg-surface, text-ink, …), jangan hex.
+ */
+:root {
+	color-scheme: light;
+	--sp-brand: #c1121f;
+	--sp-brand-hover: #9c0d18;
+	--sp-brand-ink: #9c0d18;
+	--sp-brand-tint: #fcebec;
+	--sp-on-brand: #ffffff;
+	/* Logo tetap merah yang sama di kedua tema. */
+	--sp-logo: #c1121f;
+	--sp-focus: #1f5fbf;
+
+	/* Netral landing page, footer, dan halaman akun */
+	--sp-bg: #ebe9ec;
+	--sp-surface: #ffffff;
+	--sp-surface-sunken: #e2dfe3;
+	--sp-ink: #161314;
+	--sp-ink-muted: #4f484a;
+	--sp-border: #cfc8ca;
+	--sp-border-strong: #857b7e;
+
+	/* Sentimen: selalu disertai simbol atau kata */
+	--sp-pos: #4fae7d;
+	--sp-pos-ink: #14583a;
+	--sp-pos-tint: #e2f3ea;
+	--sp-on-pos: #0d2418;
+	--sp-neu: #ffffff;
+	--sp-neu-ink: #625a5c;
+	--sp-neu-tint: #efecec;
+	--sp-neg: #7c2008;
+	--sp-neg-ink: #7c2008;
+	--sp-neg-tint: #f8e6e0;
+	--sp-on-neg: #ffffff;
+	/* Teks di atas isian netral (putih) pada peta. */
+	--sp-on-neu: #161314;
+	--sp-nodata: #d3cdce;
+	--sp-empty: #ebe7e8;
+
+	--sp-shadow-soft: 0 10px 24px -14px rgb(22 19 20 / 0.28);
+	--sp-neumorph: 0 6px 14px -6px rgb(22 19 20 / 0.22), 0 -2px 6px rgb(255 255 255 / 0.7);
+	--sp-neumorph-brand: 0 8px 18px -6px rgb(193 18 31 / 0.45),
+		inset 0 1px 0 rgb(255 255 255 / 0.18);
+	/* Tombol landing saat ditekan: bayangan masuk ke dalam (SYSTEM DESIGN.md §5). */
+	--sp-neumorph-pressed: inset 0 3px 8px rgb(22 19 20 / 0.28);
+	/* Latar gelap di belakang lembar bawah / dialog modal. */
+	--sp-scrim: rgb(22 19 20 / 0.45);
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+	--sp-brand: #c81e2c;
+	--sp-brand-hover: #a91825;
+	--sp-brand-ink: #ff9ca1;
+	--sp-brand-tint: #3a191d;
+	--sp-on-brand: #ffffff;
+	--sp-focus: #8ab4ff;
+
+	--sp-bg: #1b181a;
+	--sp-surface: #242023;
+	--sp-surface-sunken: #2c282b;
+	--sp-ink: #f6f2f3;
+	--sp-ink-muted: #c3babd;
+	--sp-border: #443d40;
+	--sp-border-strong: #857b7e;
+
+	--sp-pos: #8bdcb0;
+	--sp-pos-ink: #8bdcb0;
+	--sp-pos-tint: #14301f;
+	--sp-on-pos: #0d2418;
+	--sp-neu: #f4efef;
+	--sp-neu-ink: #b3a9ab;
+	--sp-neu-tint: #282324;
+	--sp-neg: #d4603a;
+	--sp-neg-ink: #f59a79;
+	--sp-neg-tint: #3b2018;
+	--sp-on-neg: #1f1a1b;
+	--sp-on-neu: #1f1a1b;
+	--sp-nodata: #494143;
+	--sp-empty: #332e2f;
+
+	--sp-shadow-soft: 0 10px 24px -14px rgb(0 0 0 / 0.7);
+	--sp-neumorph: 0 6px 14px -6px rgb(0 0 0 / 0.7), 0 -1px 0 rgb(255 255 255 / 0.06);
+	--sp-neumorph-brand: 0 8px 18px -6px rgb(200 30 44 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.14);
+	--sp-neumorph-pressed: inset 0 3px 8px rgb(0 0 0 / 0.55);
+	--sp-scrim: rgb(0 0 0 / 0.6);
+}
+
+/*
+ * Netral dashboard (SYSTEM DESIGN.md §2 "Netral", kolom Dashboard). Dipasang di akar halaman
+ * dashboard lewat atribut data-surface="dashboard"; token lain tetap dari :root.
+ */
+[data-surface='dashboard'] {
+	--sp-brand-ink: #a80f1b;
+	--sp-bg: #f7f5f5;
+	--sp-surface: #ffffff;
+	--sp-surface-sunken: #efecec;
+	--sp-ink: #1f1a1b;
+	--sp-ink-muted: #625a5c;
+	--sp-border: #ddd7d8;
+	--sp-pos-ink: #17663f;
+}
+
+[data-theme='dark'] [data-surface='dashboard'] {
+	--sp-brand-ink: #ff8f94;
+	--sp-bg: #141112;
+	--sp-surface: #1e1a1b;
+	--sp-surface-sunken: #282324;
+	--sp-ink: #f4efef;
+	--sp-ink-muted: #b3a9ab;
+	--sp-border: #3a3335;
+	--sp-pos-ink: #8bdcb0;
+}
+
+/* HP = lebar 600px ke bawah (SYSTEM DESIGN.md §4, §7): `nav:` = 601px ke atas (menu samping). */
+@theme {
+	--breakpoint-nav: 37.5625rem;
+}
+
+@theme inline {
+	--font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--color-brand: var(--sp-brand);
+	--color-brand-hover: var(--sp-brand-hover);
+	--color-brand-ink: var(--sp-brand-ink);
+	--color-brand-tint: var(--sp-brand-tint);
+	--color-on-brand: var(--sp-on-brand);
+	--color-logo: var(--sp-logo);
+	--color-focus: var(--sp-focus);
+	--color-bg: var(--sp-bg);
+	--color-surface: var(--sp-surface);
+	--color-surface-sunken: var(--sp-surface-sunken);
+	--color-ink: var(--sp-ink);
+	--color-ink-muted: var(--sp-ink-muted);
+	--color-border: var(--sp-border);
+	--color-border-strong: var(--sp-border-strong);
+	--color-pos: var(--sp-pos);
+	--color-pos-ink: var(--sp-pos-ink);
+	--color-pos-tint: var(--sp-pos-tint);
+	--color-on-pos: var(--sp-on-pos);
+	--color-neu: var(--sp-neu);
+	--color-neu-ink: var(--sp-neu-ink);
+	--color-neu-tint: var(--sp-neu-tint);
+	--color-neg: var(--sp-neg);
+	--color-neg-ink: var(--sp-neg-ink);
+	--color-neg-tint: var(--sp-neg-tint);
+	--color-on-neg: var(--sp-on-neg);
+	--color-on-neu: var(--sp-on-neu);
+	--color-nodata: var(--sp-nodata);
+	--color-empty: var(--sp-empty);
+
+	--shadow-soft: var(--sp-shadow-soft);
+	--shadow-neumorph: var(--sp-neumorph);
+	--shadow-neumorph-brand: var(--sp-neumorph-brand);
+	--shadow-neumorph-pressed: var(--sp-neumorph-pressed);
+
+	--radius-card: 24px;
+}
+
+@layer base {
+	body {
+		@apply bg-bg font-sans text-ink antialiased;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--sp-focus);
+		outline-offset: 2px;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+		}
+	}
+}
+
+@utility container-page {
+	width: 100%;
+	max-width: 1152px;
+	margin-inline: auto;
+	padding-inline: 1.25rem;
+}
